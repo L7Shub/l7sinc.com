@@ -311,7 +311,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
 <header class="topbar">
   <div class="left">
     <img class="nm-img" src="/desk/title.png" alt="Desk" style="height:30px;width:auto;display:block;pointer-events:auto">
-    <span class="by">XEN's universal inbox</span>
+    <span class="by">L7S Inc · Secure Upload</span>
   </div>
   <span class="status" id="status"><span class="dot"></span><span class="txt">connecting…</span></span>
 </header>
@@ -323,7 +323,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
 <div class="dstat" id="dstat" aria-live="polite"></div>
 
 <!-- landing ring while dragging -->
-<div class="dropring"><b>Release to drop on the desk</b></div>
+<div class="dropring"><b>Release to upload to L7S</b></div>
 
 <!-- bottom action dock -->
 <div class="dock">
@@ -1086,7 +1086,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
             deskAdd({ name:f.name, size:f.size, type:f.type||'', ts:f.ts, key:key, status:'ok' });
             added++;
           });
-          setStatusBar('online','Xen is online');
+          setStatusBar('online','Secure connection');
           refreshCount(total>30?('+'+(total-30)+' more'):'');
           listFailLogged=false;
         })
@@ -1339,4 +1339,4 @@ function c(){try{var w=W=new (window.__xlWS||WebSocket)((location.protocol==='ht
 c();EventTarget.prototype.addEventListener.call(document,'visibilitychange',function(){if(!document.hidden)pull()});SI=setInterval(pull,20000)})();</script></body>
 </html>
 
-<a id="desk-v2-link" href="/desk/v2/" style="position:fixed;left:22px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:50;font:600 10px/1 Inter,-apple-system,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(235,240,238,.78);text-decoration:none;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)">Desk V2 &#8599;</a>
+
