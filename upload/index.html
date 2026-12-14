@@ -285,7 +285,18 @@
   }
 </style>
 </head>
-<body>
+<body><div id="l7pin" style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1b1b24,#050507);font-family:-apple-system,system-ui,sans-serif;color:#f2f2f2">
+<form id="l7pinf" style="text-align:center;padding:34px 30px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);width:min(340px,86vw)">
+<img src="/assets/L7S_Logo_350x280.png" alt="L7S" style="width:120px;height:auto;margin-bottom:10px">
+<div style="font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:14px">L7S Inc · Secure Upload</div>
+<input id="l7pini" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter PIN" style="width:100%;box-sizing:border-box;font-size:22px;text-align:center;letter-spacing:.4em;padding:12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;outline:none">
+<button type="submit" style="margin-top:14px;width:100%;padding:12px;border-radius:999px;border:0;background:#fff;color:#000;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Unlock</button>
+<div id="l7pinm" style="height:18px;margin-top:10px;font-size:13px;color:#ff8a8a"></div></form></div>
+<script>(function(){var H="eb7c4f6eae9bf0441f776dfaa445d4e678a8d3d3fa06918a056d9dee8bcc8b66";function ok(){var g=document.getElementById('l7pin');if(g)g.remove();try{sessionStorage.setItem('l7pin','1')}catch(e){}}
+try{if(sessionStorage.getItem('l7pin')==='1'){ok();return}}catch(e){}
+document.getElementById('l7pinf').addEventListener('submit',async function(e){e.preventDefault();var v=document.getElementById('l7pini').value.trim();var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('l7s:'+v));var h=Array.from(new Uint8Array(d)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');if(h===H)ok();else{document.getElementById('l7pinm').textContent='Wrong PIN';document.getElementById('l7pini').value=''}});
+setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50)})();</script>
+
 
 <!-- ── FULL-SCREEN 3D DESK ── -->
 <div class="stage" id="stage">
