@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Desk">
-<meta property="og:title" content="Desk">
-<meta property="og:description" content="Drop any file, any size. It reaches XEN.">
+<meta name="apple-mobile-web-app-title" content="L7S Upload">
+<meta property="og:title" content="L7S Upload">
+<meta property="og:description" content="Drop any file, any size. It goes straight to L7S.">
 <meta property="og:type" content="website">
 
 
@@ -329,7 +329,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
 <div class="dock">
   <!-- claude-voice-one 12/12, qi 5:31 AM: ONE full-width glass pill, paperclip opens the same file picker, arrow does what Send did -->
   <label class="pclip" for="fileInput" title="Attach a file" aria-label="Attach a file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></label>
-  <input class="note" id="noteField" type="text" placeholder="Note for Xen" autocomplete="off" enterkeyhint="send">
+  <input class="note" id="noteField" type="text" placeholder="Note for L7S" autocomplete="off" enterkeyhint="send">
   <button class="notesend psend" id="noteSend" type="button" title="Send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <input id="fileInput" type="file" accept="*/*" multiple style="display:none">
   <button class="connect" id="connectFolderBtn" type="button" data-supported="0" title="Sync new files from a local folder automatically">
@@ -716,7 +716,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
       otip.querySelector('.on').textContent=rec.meta.name||'file';
       otip.querySelector('.om').textContent=[sz, rec.meta.type||''].filter(Boolean).join(' · ');
       var os=otip.querySelector('.os'); os.className='os '+(rec.status==='up'?'up':rec.status==='err'?'err':'ok');
-      os.textContent=rec.status==='up'?'uploading…':rec.status==='err'?'upload failed':'on the desk';
+      os.textContent=rec.status==='up'?'uploading…':rec.status==='err'?'upload failed':'received by L7S';
       otip.classList.add('show');
       var ox=Math.min(window.innerWidth-otip.offsetWidth-12, Math.max(12, cx+14));
       var oy=Math.min(window.innerHeight-otip.offsetHeight-12, Math.max(56, cy-otip.offsetHeight-12));
@@ -846,12 +846,12 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
       if(kind!=='busy') dstat._t=setTimeout(function(){ el.className='dstat'; document.body.classList.remove('dstat-on'); }, kind==='err'?10000:4000); }
     function flash(msg,bad){ dstat(bad?'err':'ok',msg); }
     function deskLine(row,kind,msg){ var nm=(row.querySelector('.n')||{}).textContent||'file';
-      if(kind==='ok') dstat('ok','✓ '+nm+' sent to Xen');
+      if(kind==='ok') dstat('ok','✓ '+nm+' sent to L7S');
       else if(kind==='err') dstat('err','✗ '+nm+': '+(msg||'Failed'),function(){ var b=row.querySelector('.retry'); if(b) b.click(); });
       else dstat('busy',nm+' · '+(msg||'Uploading…')); }
     function sendNote(){ var t=(noteField.value||'').trim(); if(!t){ noteField.focus(); flash('Type a note first, then Send',1); return; }
       var x=new XMLHttpRequest(); x.open('POST',DESK_NOTE_URL,true); x.setRequestHeader('Content-Type','application/json');
-      x.onload=function(){ if(x.status>=200&&x.status<300){ noteField.value=''; flash('✓ Note sent to Xen'); } else flash('✗ Note failed ('+x.status+')',1); };
+      x.onload=function(){ if(x.status>=200&&x.status<300){ noteField.value=''; flash('✓ Note sent to L7S'); } else flash('✗ Note failed ('+x.status+')',1); };
       x.onerror=function(){ flash('✗ Note failed: network',1); };
       dstat('busy','Sending note…'); x.send(JSON.stringify({text:t,from:'desk'})); }
     var noteBtn=document.getElementById('noteSend'); if(noteBtn) noteBtn.addEventListener('click',sendNote);
@@ -883,7 +883,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
     function refreshCount(extra){
       var n=deskCount();
       if(n<=0){ countEl.classList.remove('show'); return; }
-      countEl.textContent=n+' on the desk'+(extra?(' · '+extra):'');
+      countEl.textContent=n+' received by L7S'+(extra?(' · '+extra):'');
       countEl.classList.add('show');
     }
     function hideCue(){ if(!gotFirstDrop){ gotFirstDrop=true; cue.classList.add('hide'); } }
@@ -929,7 +929,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
     }
     function toastState(row,kind,msg){ deskLine(row,kind,msg);
       var s=row.querySelector('.s'); row.classList.remove('ok','err');
-      if(kind==='ok'){ row.classList.add('ok'); s.innerHTML='<span class="t">✓ Sent to Xen</span>';
+      if(kind==='ok'){ row.classList.add('ok'); s.innerHTML='<span class="t">✓ Sent to L7S</span>';
         setTimeout(function(){ row.style.transition='opacity .5s,transform .5s'; row.style.opacity='0'; row.style.transform='translateX(-26px)';
           setTimeout(function(){ row.remove(); },520); },3200); }
       else if(kind==='err'){ row.classList.add('err');
