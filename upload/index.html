@@ -850,10 +850,9 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
       else if(kind==='err') dstat('err','✗ '+nm+': '+(msg||'Failed'),function(){ var b=row.querySelector('.retry'); if(b) b.click(); });
       else dstat('busy',nm+' · '+(msg||'Uploading…')); }
     function sendNote(){ var t=(noteField.value||'').trim(); if(!t){ noteField.focus(); flash('Type a note first, then Send',1); return; }
-      var x=new XMLHttpRequest(); x.open('POST',DESK_NOTE_URL,true); x.setRequestHeader('Content-Type','application/json');
-      x.onload=function(){ if(x.status>=200&&x.status<300){ noteField.value=''; flash('✓ Note uploaded successfully'); } else flash('✗ Note failed ('+x.status+')',1); };
-      x.onerror=function(){ flash('✗ Note failed: network',1); };
-      dstat('busy','Sending note…'); x.send(JSON.stringify({text:t,from:'desk'})); }
+      var d=new Date(), nm='Note '+d.toISOString().slice(0,19).replace(/[:T]/g,'-')+'.md';
+      var f=new File(['# Note · '+d.toLocaleString()+'\n\n'+t+'\n'],nm,{type:'text/markdown'});
+      noteField.value=''; handleFiles([f]); }
     var noteBtn=document.getElementById('noteSend'); if(noteBtn) noteBtn.addEventListener('click',sendNote);
     noteField.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); sendNote(); } });
 
