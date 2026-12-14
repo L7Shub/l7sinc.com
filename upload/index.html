@@ -284,7 +284,7 @@
     .count{top:calc(max(12px,env(safe-area-inset-top)) + 50px)!important;font-size:clamp(9px,2.8vw,10.5px)!important;letter-spacing:.04em!important}
   }
 </style>
-</head>
+<style id="l7s-center">.topbar .by{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;font-size:12px!important;overflow:visible!important;text-align:center!important;margin:0!important}</style></head>
 <body><div id="l7pin" style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1b1b24,#050507);font-family:-apple-system,system-ui,sans-serif;color:#f2f2f2">
 <form id="l7pinf" style="text-align:center;padding:34px 30px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);width:min(340px,86vw)">
 <img src="/assets/L7S_Logo_350x280.png" alt="L7S" style="width:120px;height:auto;margin-bottom:10px">
@@ -1076,7 +1076,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
       fetch(DESK_LIST_URL,{ method:'GET', cache:'no-store', credentials:'omit', signal:ctrl?ctrl.signal:undefined })
         .then(function(r){ if(to)clearTimeout(to); if(!r.ok) throw new Error('status '+r.status); return r.json(); })
         .then(function(data){
-          var files=(data&&Array.isArray(data.files))?data.files:[];
+          var files=((data&&Array.isArray(data.files))?data.files:[]).filter(function(x){return /-L7S_/.test((x&&x.name)||'')});
           // server returns most-recent first; cap to MAX (renderer also caps at ~30)
           var added=0, total=files.length;
           files.slice(0,30).forEach(function(f){
