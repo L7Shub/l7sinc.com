@@ -716,7 +716,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
       otip.querySelector('.on').textContent=rec.meta.name||'file';
       otip.querySelector('.om').textContent=[sz, rec.meta.type||''].filter(Boolean).join(' · ');
       var os=otip.querySelector('.os'); os.className='os '+(rec.status==='up'?'up':rec.status==='err'?'err':'ok');
-      os.textContent=rec.status==='up'?'uploading…':rec.status==='err'?'upload failed':'received by L7S';
+      os.textContent=rec.status==='up'?'uploading…':rec.status==='err'?'upload failed':'uploaded successfully';
       otip.classList.add('show');
       var ox=Math.min(window.innerWidth-otip.offsetWidth-12, Math.max(12, cx+14));
       var oy=Math.min(window.innerHeight-otip.offsetHeight-12, Math.max(56, cy-otip.offsetHeight-12));
@@ -846,12 +846,12 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
       if(kind!=='busy') dstat._t=setTimeout(function(){ el.className='dstat'; document.body.classList.remove('dstat-on'); }, kind==='err'?10000:4000); }
     function flash(msg,bad){ dstat(bad?'err':'ok',msg); }
     function deskLine(row,kind,msg){ var nm=(row.querySelector('.n')||{}).textContent||'file';
-      if(kind==='ok') dstat('ok','✓ '+nm+' sent to L7S');
+      if(kind==='ok') dstat('ok','✓ '+nm+' uploaded successfully');
       else if(kind==='err') dstat('err','✗ '+nm+': '+(msg||'Failed'),function(){ var b=row.querySelector('.retry'); if(b) b.click(); });
       else dstat('busy',nm+' · '+(msg||'Uploading…')); }
     function sendNote(){ var t=(noteField.value||'').trim(); if(!t){ noteField.focus(); flash('Type a note first, then Send',1); return; }
       var x=new XMLHttpRequest(); x.open('POST',DESK_NOTE_URL,true); x.setRequestHeader('Content-Type','application/json');
-      x.onload=function(){ if(x.status>=200&&x.status<300){ noteField.value=''; flash('✓ Note sent to L7S'); } else flash('✗ Note failed ('+x.status+')',1); };
+      x.onload=function(){ if(x.status>=200&&x.status<300){ noteField.value=''; flash('✓ Note uploaded successfully'); } else flash('✗ Note failed ('+x.status+')',1); };
       x.onerror=function(){ flash('✗ Note failed: network',1); };
       dstat('busy','Sending note…'); x.send(JSON.stringify({text:t,from:'desk'})); }
     var noteBtn=document.getElementById('noteSend'); if(noteBtn) noteBtn.addEventListener('click',sendNote);
@@ -883,7 +883,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
     function refreshCount(extra){
       var n=deskCount();
       if(n<=0){ countEl.classList.remove('show'); return; }
-      countEl.textContent=n+' received by L7S'+(extra?(' · '+extra):'');
+      countEl.textContent=n+' uploaded successfully'+(extra?(' · '+extra):'');
       countEl.classList.add('show');
     }
     function hideCue(){ if(!gotFirstDrop){ gotFirstDrop=true; cue.classList.add('hide'); } }
@@ -929,7 +929,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
     }
     function toastState(row,kind,msg){ deskLine(row,kind,msg);
       var s=row.querySelector('.s'); row.classList.remove('ok','err');
-      if(kind==='ok'){ row.classList.add('ok'); s.innerHTML='<span class="t">✓ Sent to L7S</span>';
+      if(kind==='ok'){ row.classList.add('ok'); s.innerHTML='<span class="t">✓ Uploaded successfully</span>';
         setTimeout(function(){ row.style.transition='opacity .5s,transform .5s'; row.style.opacity='0'; row.style.transform='translateX(-26px)';
           setTimeout(function(){ row.remove(); },520); },3200); }
       else if(kind==='err'){ row.classList.add('err');
