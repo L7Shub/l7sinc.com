@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script id="l7s-ver">(function(){var V='1214-1910';function chk(){try{fetch('/upload/v.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){location.replace('/upload/?v='+t)}}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',chk)})();</script><script id="xen-live-t">(function(){if(window.__xlT)return;var T=window.__xlT={l:[],ws:[]};var A=EventTarget.prototype.addEventListener;[window,document].forEach(function(o){o.addEventListener=function(a,b,c){T.l.push([o,a,b,c]);return A.call(o,a,b,c)}});var O=window.WebSocket;if(O){window.__xlWS=O;var N=function(u,p){var s=p===undefined?new O(u):new O(u,p);T.ws.push(s);return s};N.prototype=O.prototype;N.CONNECTING=0;N.OPEN=1;N.CLOSING=2;N.CLOSED=3;window.WebSocket=N}})();</script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><script>(function(){try{new Function("async function f(){};let a={b:1};return a?.b??0");}catch(e){location.replace("/desk/lite/"+location.search);}})();</script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><script id="l7s-ver">(function(){var V='1214-1931';function chk(){try{fetch('/upload/v.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){location.replace('/upload/?v='+t)}}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',chk)})();</script><script id="xen-live-t">(function(){if(window.__xlT)return;var T=window.__xlT={l:[],ws:[]};var A=EventTarget.prototype.addEventListener;[window,document].forEach(function(o){o.addEventListener=function(a,b,c){T.l.push([o,a,b,c]);return A.call(o,a,b,c)}});var O=window.WebSocket;if(O){window.__xlWS=O;var N=function(u,p){var s=p===undefined?new O(u):new O(u,p);T.ws.push(s);return s};N.prototype=O.prototype;N.CONNECTING=0;N.OPEN=1;N.CLOSING=2;N.CLOSED=3;window.WebSocket=N}})();</script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><script>(function(){try{new Function("async function f(){};let a={b:1};return a?.b??0");}catch(e){location.replace("/desk/lite/"+location.search);}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="robots" content="noindex">
@@ -285,7 +285,19 @@
     .count{top:calc(max(12px,env(safe-area-inset-top)) + 50px)!important;font-size:clamp(9px,2.8vw,10.5px)!important;letter-spacing:.04em!important}
   }
 </style>
-<style id="l7s-center">.topbar .by{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;font-size:12px!important;overflow:visible!important;text-align:center!important;margin:0!important}</style></head>
+<style id="l7s-center">.topbar .by{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;font-size:12px!important;overflow:visible!important;text-align:center!important;margin:0!important}</style><style id="l7s-howto">.howto{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:40;width:min(92vw,430px);box-sizing:border-box;background:rgba(24,17,11,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 34px 12px 18px;color:#f4ede4;font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);pointer-events:auto}.howto>b{font-size:16px;color:#fff}.howto ol{margin:8px 0 6px 20px;padding:0}.howto li{margin:4px 0}.howto p{margin:6px 0 0;opacity:.92;font-size:14px}.howto .hx{position:absolute;top:6px;right:10px;background:none;border:0;color:#fff;font-size:22px;line-height:1;opacity:.65;cursor:pointer}</style>
+<style id="l7s-walk-css">.howto .replay{margin-left:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;font:12px/1 -apple-system,system-ui,sans-serif;padding:5px 10px;cursor:pointer;vertical-align:2px}
+#wt{position:fixed;inset:0;z-index:60;pointer-events:none}
+#wtc{position:absolute;left:50%;top:60%;width:30px;height:30px;transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1),transform .15s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+#wtc.tap{transform:scale(.82)}
+#wtr{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #ffcf7a;opacity:0;transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1)}
+#wtr.on{animation:wtp 1.2s ease-out infinite}
+@keyframes wtp{0%{opacity:.95;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+#wtb{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);width:min(90vw,440px);box-sizing:border-box;background:rgba(24,17,11,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,207,122,.45);border-radius:16px;padding:14px 18px;color:#fff;font:17px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;min-height:58px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#wtb small{display:block;margin-top:6px;font-size:12px;opacity:.6}
+#wtb .k{display:inline-block;width:2px;height:1.05em;background:#ffcf7a;vertical-align:-2px;margin-left:2px;animation:wtk .8s steps(1) infinite}
+@keyframes wtk{50%{opacity:0}}</style>
+</head>
 <body><div id="l7pin" style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1b1b24,#050507);font-family:-apple-system,system-ui,sans-serif;color:#f2f2f2">
 <form id="l7pinf" style="text-align:center;padding:34px 30px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);width:min(340px,86vw)">
 <img src="/assets/L7S_Logo_350x280.png" alt="L7S" style="width:120px;height:auto;margin-bottom:10px">
@@ -321,6 +333,7 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
 
 <!-- idle hint -->
 <div class="cue" id="cue">✦ drop a file anywhere ✦</div>
+<div class="howto" id="howto" role="note"><button class="hx" type="button" aria-label="Hide instructions" onclick="this.parentNode.style.display='none'">&times;</button><b>How to send files to L7S</b> <button type="button" class="replay" onclick="window.l7walk&&window.l7walk(1)">&#9654; Show me again</button><ol><li>Tap the <b>paperclip</b> at the bottom left.</li><li>Pick your files. You can pick more than one.</li><li>Wait for <b>&check; uploaded successfully</b>. That's it: L7S has it.</li></ol><p>On a computer you can also drag files, or a whole folder, onto the desk.</p><p>To send a message, type it in the <b>Note for L7S</b> box and tap the <b>&rarr;</b> arrow.</p></div>
 <div class="dstat" id="dstat" aria-live="polite"></div>
 
 <!-- landing ring while dragging -->
@@ -422,23 +435,32 @@ setTimeout(function(){var i=document.getElementById('l7pini');if(i)i.focus()},50
 
     // ── obsidian desktop slab: black gloss + chrome edge band ──
     var DESK_W=4.4, DESK_D=2.6, TOP_THK=0.2, TOP_Y=0.0;
-    var topMat=new THREE.MeshPhysicalMaterial({ color:0x0a0a0d, metalness:0.35, roughness:0.12,
-      clearcoat:1.0, clearcoatRoughness:0.06, envMapIntensity:1.25, reflectivity:0.6 }); // claude-voice-one 12/12 5:20 AM, qi: original desk back (12/6 green glass top removed)
+    function woodTex(light,dark,seed){ // qi 12/14 7:27 PM, Lucky: wooden desk instead of metal
+      var c=document.createElement('canvas'); c.width=1024; c.height=512; var g=c.getContext('2d');
+      g.fillStyle=light; g.fillRect(0,0,1024,512); var r=seed||7;
+      function rnd(){ r=(r*16807)%2147483647; return r/2147483647; }
+      for(var i=0;i<240;i++){ var y=rnd()*512,a=0.05+rnd()*0.14,w=0.6+rnd()*2.6,amp=2+rnd()*9,f=0.003+rnd()*0.009,ph=rnd()*6.28;
+        g.strokeStyle=dark; g.globalAlpha=a; g.lineWidth=w; g.beginPath();
+        for(var x=0;x<=1024;x+=8){ var yy=y+Math.sin(x*f+ph)*amp+Math.sin(x*f*3.1+ph)*amp*0.3; if(x===0) g.moveTo(x,yy); else g.lineTo(x,yy); }
+        g.stroke(); }
+      g.globalAlpha=1; var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8; return t; }
+    var topMat=new THREE.MeshPhysicalMaterial({ color:0xffffff, map:woodTex('#a06a3c','#4a2a15',7), metalness:0.0, roughness:0.42,
+      clearcoat:0.55, clearcoatRoughness:0.22, envMapIntensity:0.6 });
     var top=new THREE.Mesh(new THREE.BoxGeometry(DESK_W,TOP_THK,DESK_D),topMat);
     top.position.y=TOP_Y; top.castShadow=true; top.receiveShadow=true; deskGroup.add(top);
     var SURF_Y=TOP_Y+TOP_THK/2; // y of the desktop surface objects rest on
 
     // chrome edge band wrapping the slab
-    var chrome=new THREE.MeshPhysicalMaterial({ color:0xdfe4ee, metalness:1.0, roughness:0.16, envMapIntensity:1.6, clearcoat:0.5 });
+    var chrome=new THREE.MeshPhysicalMaterial({ color:0xffffff, map:woodTex('#6e4424','#2e180a',11), metalness:0.0, roughness:0.5, clearcoat:0.4, envMapIntensity:0.5 });
     var band=new THREE.Mesh(new THREE.BoxGeometry(DESK_W+0.06,0.055,DESK_D+0.06),chrome);
     band.position.y=TOP_Y-TOP_THK/2-0.005; band.castShadow=true; deskGroup.add(band);
     // subtle inner reflection plane (gives the glossy top a "depth" sheen)
     var glaze=new THREE.Mesh(new THREE.PlaneGeometry(DESK_W-0.18,DESK_D-0.18),
       new THREE.MeshPhysicalMaterial({ color:0x12131b, metalness:0.2, roughness:0.05, clearcoat:1, transparent:true, opacity:0.5, envMapIntensity:1.4 }));
-    glaze.rotation.x=-Math.PI/2; glaze.position.y=SURF_Y+0.002; deskGroup.add(glaze);
+    glaze.rotation.x=-Math.PI/2; glaze.position.y=SURF_Y+0.002; deskGroup.add(glaze); glaze.visible=false;
 
     // ── legs (dark chromed steel) ──
-    var legMat=new THREE.MeshPhysicalMaterial({ color:0x14151b, metalness:0.85, roughness:0.3, clearcoat:0.4 });
+    var legMat=new THREE.MeshPhysicalMaterial({ color:0xffffff, map:woodTex('#5e3a1f','#2a1608',23), metalness:0.0, roughness:0.55, clearcoat:0.3 });
     var LEGH=3.0, LY=TOP_Y-TOP_THK/2-LEGH/2;
     [[-DESK_W/2+0.28,-DESK_D/2+0.26],[DESK_W/2-0.28,-DESK_D/2+0.26],[-DESK_W/2+0.28,DESK_D/2-0.26],[DESK_W/2-0.28,DESK_D/2-0.26]].forEach(function(p){
       var leg=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.06,LEGH,24),legMat);
@@ -1336,7 +1358,40 @@ function hot(d,o){var y=scrollY,T=window.__xlT,X='script:not(#xen-live-t)';try{v
 function pull(force){fetch(p,{cache:'no-store'}).then(function(r){var v=+(r.headers.get('x-xen-live')||0);return r.text().then(function(t){if(v>V||(force&&v>0)){V=v;swap(t)}L=t})}).catch(function(){})}
 window.__xlPull=function(){pull(true)};
 function c(){try{var w=W=new (window.__xlWS||WebSocket)((location.protocol==='https:'?'wss://':'ws://')+location.host+'/__live/ws?path='+encodeURIComponent(p));w.onopen=function(){pull()};w.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.v&&m.v<=V)return}catch(x){}pull()};w.onclose=function(){setTimeout(c,1500)}}catch(e){setTimeout(c,3000)}}
-c();EventTarget.prototype.addEventListener.call(document,'visibilitychange',function(){if(!document.hidden)pull()});SI=setInterval(pull,20000)})();</script></body>
+c();EventTarget.prototype.addEventListener.call(document,'visibilitychange',function(){if(!document.hidden)pull()});SI=setInterval(pull,20000)})();</script><script id="l7s-walk">(function(){ // qi 12/14 7:28 PM: auto-play walkthrough on load, cursor shows every feature, instructions type on screen
+var run=0,timer=null;
+function $(s){return document.querySelector(s)}
+function sleep(ms){return new Promise(function(r){timer=setTimeout(r,ms)})}
+function ctr(el){if(!el)return null;var b=el.getBoundingClientRect();if(!b.width)return null;return{x:b.left+b.width/2,y:b.top+b.height/2}}
+function build(){var w=document.getElementById('wt');if(w)w.remove();w=document.createElement('div');w.id='wt';
+w.innerHTML='<div id="wtr"></div><svg id="wtc" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6 4.2 7.6-3 1.6-4.2-7.7L4 19.5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><div id="wtb"><span id="wtt"></span><span class="k"></span><small>Tap anywhere to skip</small></div>';
+document.body.appendChild(w);return w}
+async function type(t,id){var el=document.getElementById('wtt');el.textContent='';for(var i=0;i<t.length;i++){if(run!==id)return;el.textContent+=t[i];await sleep(26)}}
+function move(pt){var c=document.getElementById('wtc'),r=document.getElementById('wtr');if(!pt||!c)return;c.style.left=(pt.x-4)+'px';c.style.top=(pt.y-3)+'px';r.style.left=pt.x+'px';r.style.top=pt.y+'px'}
+async function tap(id){var c=document.getElementById('wtc'),r=document.getElementById('wtr');if(run!==id||!c)return;r.classList.add('on');c.classList.add('tap');await sleep(180);c.classList.remove('tap');await sleep(700)}
+function untap(){var r=document.getElementById('wtr');if(r)r.classList.remove('on')}
+function stop(){run++;clearTimeout(timer);var w=document.getElementById('wt');if(w)w.remove();var n=$('#noteField');if(n&&n.dataset.wt){n.value='';delete n.dataset.wt}var hw=$('#howto');if(hw)hw.style.display='';document.removeEventListener('pointerdown',stop,true)}
+async function walk(force){if(document.getElementById('l7pin'))return;stop();var id=run;var hw=$('#howto');if(hw)hw.style.display='none';build();
+setTimeout(function(){document.addEventListener('pointerdown',stop,true)},400);
+var W=innerWidth,H=innerHeight,desk={x:W/2,y:H*0.52};
+var steps=[
+ [desk,'Welcome to L7S Secure Upload. Anything you send here goes straight to L7S.',0],
+ [ctr($('.pclip')),'Tap the paperclip to choose files: photos, PDFs, documents, any size. You can pick more than one.',1],
+ [desk,'On a computer, you can also drag files, or a whole folder, right onto the desk.',0],
+ [ctr($('#noteField')),'Want to add a message? Type it in the Note for L7S box.','note'],
+ [ctr($('#noteSend')),'Then tap the arrow to send it.',1],
+ [ctr($('#status'))||{x:W-60,y:28},'Each one shows ✓ uploaded successfully when L7S has it. That’s it.',0]];
+for(var i=0;i<steps.length;i++){if(run!==id)return;var s=steps[i];move(s[0]||desk);untap();await sleep(950);
+ var tp=type(s[1],id);
+ if(s[2]==='note'){var n=$('#noteField');if(n&&!n.value){n.dataset.wt=1;var demo='Here are the documents you asked for.';for(var j=0;j<demo.length&&run===id;j++){n.value+=demo[j];await sleep(45)}}}
+ else if(s[2]){await tap(id)}
+ await tp;await sleep(1500)}
+if(run===id)stop()}
+window.l7walk=walk;
+function auto(){if(document.getElementById('l7pin')){setTimeout(auto,400);return}setTimeout(function(){walk(0)},900)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+})();</script>
+</body>
 </html>
 
 
